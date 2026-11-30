@@ -22,9 +22,10 @@ export function VisitInfo({visit }: VisitInfoProps) {
     const fetchReader = useCallback(async () => {
         try {
             const response = await adminReaderService.getReaderByGlobalTicketNumber(visit.readerId);
-            const responsePhoto = await adminReaderService.getReaderPhoto(response.data.result.ticketNumber);
             setReader(response.data.result);
-            setReaderPhoto(responsePhoto);
+            setReaderPhoto(response.data.result.photoKey
+                ? await adminReaderService.getReaderPhotoByKey(response.data.result.photoKey)
+                : "");
         } catch (error) {
             toast.error(t('loadError'));
         }

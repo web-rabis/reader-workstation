@@ -45,8 +45,11 @@ export const adminReaderService = {
         return await apiClient.get(`/v1/reader/global/${globalTicketNumber}`);
     },
 
-    getReaderPhoto: async (id: number): Promise<string> => {
-        const response = await apiClient.get(`/v1/reader/${id}/photo`);
+    getReaderPhotoByKey: async (photoKey: string, width?: number, height?: number): Promise<string> => {
+        const queryParams = new URLSearchParams()
+        if (width !== undefined) queryParams.append('width', width.toString())
+        if (height !== undefined) queryParams.append('height', height.toString())
+        const response = await apiClient.get(`/v1/reader/photo/${photoKey}?${queryParams.toString()}`);
         return response.data; // строка base64
     },
 

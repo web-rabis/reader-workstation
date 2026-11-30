@@ -147,7 +147,7 @@ export const editReaderFormDataFromReaderData = (data:Reader,photo):EditReaderFo
         nationality: data.nationality?.id ?? 0,
         sex:data.sex?.id ?? 0,
         photo:null,
-        photoView: photo==null?null:`data:image/jpeg;base64,${photo}`,
+        photoView: photo?`data:image/jpeg;base64,${photo}`:null,
         lastname: data.lastname ?? "",
         middlename:data.middlename ?? "",
         firstname: data.firstname ?? "",

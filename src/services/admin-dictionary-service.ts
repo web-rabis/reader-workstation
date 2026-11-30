@@ -37,8 +37,11 @@ export const adminDictionaryService = {
     getTypeCards: async (): Promise<ApiResponse<DictionaryListResponse<TypeCard>>> => {
         return await apiClient.get("/v1/dictionary/type-card");
     },
-    getTypeCardBackground: async (id: number): Promise<string> => {
-        const response = await apiClient.get(`/v1/dictionary/type-card/${id}/backgrounds`);
+    getTypeCardPhoto: async (photoKey: string, width?: number, height?: number): Promise<string> => {
+        const queryParams = new URLSearchParams()
+        if (width !== undefined) queryParams.append('width', width.toString())
+        if (height !== undefined) queryParams.append('height', height.toString())
+        const response = await apiClient.get(`/v1/dictionary/type-card/photo/${photoKey}?${queryParams.toString()}`);
         return response.data; // строка base64
     },
 };

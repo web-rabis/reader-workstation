@@ -17,8 +17,12 @@ export function ReaderInfo({reader }: ReaderInfoProps) {
         fetchPhoto()
     }, [reader]);
     const fetchPhoto = useCallback(async () => {
+        if (!reader.photoKey) {
+            setPhoto("");
+            return;
+        }
         try {
-            const responsePhoto = await adminReaderService.getReaderPhoto(reader.ticketNumber);
+            const responsePhoto = await adminReaderService.getReaderPhotoByKey(reader.photoKey);
             setPhoto(responsePhoto);
         } catch (error) {
             toast.error(t('loadError'));

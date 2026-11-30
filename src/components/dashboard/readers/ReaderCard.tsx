@@ -12,6 +12,7 @@ import {adminDictionaryService} from "@/services/admin-dictionary-service.ts";
 import 'react-advanced-cropper/dist/style.css';
 import {toast} from "sonner";
 import {ReaderCropPhoto} from "@/components/dashboard/readers/ReaderCropPhoto.tsx";
+import noPhotoImg from "@/components/reader-info/img/nophoto.png";
 
 interface ReaderCardProps {
   registration: Reader;
@@ -30,10 +31,12 @@ export function ReaderCard({ registration, open, onClose,cropImage }: ReaderCard
     }, []);
     const fetchPhoto = useCallback(async () => {
         try {
-            const responsePhoto = await adminReaderService.getReaderPhoto(registration.ticketNumber);
-            const responseBackground = await adminDictionaryService.getTypeCardBackground(registration.typeCard.id)
-            setPhoto(responsePhoto);
-            setBackground(responseBackground);
+            if (registration.photoKey) {
+                setPhoto(await adminReaderService.getReaderPhotoByKey(registration.photoKey));
+            }
+            if (registration.typeCard?.photoKey) {
+                setBackground(await adminDictionaryService.getTypeCardPhoto(registration.typeCard.photoKey));
+            }
         } catch (error) {
             toast.error(t('loadError'));
         }
@@ -75,7 +78,7 @@ export function ReaderCard({ registration, open, onClose,cropImage }: ReaderCard
         </DialogHeader>
           <div className="space-y-4 p-4 border rounded-lg " id="reader-card">
           <div id={"readerCard"} style={{
-              backgroundImage: `url(data:image/jpg;base64,${background})`,
+              backgroundImage: background ? `url(data:image/jpg;base64,${background})` : undefined,
               display:"grid",
               gridTemplateColumns: "90px auto",
               width: "8.5cm",
@@ -93,7 +96,7 @@ export function ReaderCard({ registration, open, onClose,cropImage }: ReaderCard
           }}>
               <div className={"flex flex-col gap-1 justify-end"}>
                   <div>
-                  <img src={`data:image/jpg;base64,${photo}`} alt="Card" style={{
+                  <img src={photo ? `data:image/jpg;base64,${photo}` : noPhotoImg} alt="Card" style={{
                       width: "90px",
                       height: "130px",
                       objectFit: "contain",

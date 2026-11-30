@@ -20,6 +20,7 @@ import {EditReaderFormData, initEditReaderFormData, editReaderFormDataFromReader
 import {adminReaderService} from "@/services/admin-service.ts";
 import {Crop} from "lucide-react";
 import {ReaderCropPhoto} from "@/components/dashboard/readers/ReaderCropPhoto.tsx";
+import noPhotoImg from "@/components/reader-info/img/nophoto.png";
 import {TypeCard} from "@/types/dictionary.ts";
 import {Checkbox} from "@/components/ui/checkbox.tsx";
 import {Switch} from "@/components/ui/switch.tsx";
@@ -106,7 +107,9 @@ export function ReaderEditForm({ mode = "create", id }: ReaderEditFormProps) {
           setLoading(true);
           try {
           const response = await adminReaderService.getReaderByTicketNumber(id);
-          const photo = await adminReaderService.getReaderPhoto(id);
+          const photo = response.data.result.photoKey
+              ? await adminReaderService.getReaderPhotoByKey(response.data.result.photoKey)
+              : "";
           setFormData(editReaderFormDataFromReaderData(response.data.result,photo));
         } catch (error) {
           toast.error(t('loadError'));
@@ -160,14 +163,12 @@ export function ReaderEditForm({ mode = "create", id }: ReaderEditFormProps) {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-6">
-            {formData.photoView && (
-                <div className="mb-4">
-                    <img src={formData.photoView} alt="User photo" className="max-w-[200px] rounded shadow" />
-                    {/*<div className={"flex flex-row gap-2"}>*/}
-                    {/*    <Button onClick={handleOnCropImage }><Crop/></Button>*/}
-                    {/*</div>*/}
-                </div>
-            )}
+            <div className="mb-4">
+                <img src={formData.photoView || noPhotoImg} alt="User photo" className="max-w-[200px] rounded shadow" />
+                {/*<div className={"flex flex-row gap-2"}>*/}
+                {/*    <Button onClick={handleOnCropImage }><Crop/></Button>*/}
+                {/*</div>*/}
+            </div>
             <div className="space-y-2">
                 <div className="space-y-2 inline-flex items-center">
                     <div className="flex items-center space-x-2">
