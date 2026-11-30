@@ -9,7 +9,7 @@ import {Button} from "@/components/ui/button.tsx";
 import {useTranslation} from "@/contexts/LanguageContext.tsx";
 
 
-const DEFAULT_PAGING: Paging = { skip: 1, limit: 15 , orderBy:"vizit_date", order:-1};
+const DEFAULT_PAGING: Paging = { skip: 1, limit: 15 , orderBy:"checked_in_at", order:-1};
 const DEFAULT_VISITS_TODAY: VisitsTodayResponse = { result:[], count:0};
 const DEFAULT_VISITS_STATISTICS: VisitsStatisticsResponse = { all:0, inHall:0}
 export function VisitStatistics() {
