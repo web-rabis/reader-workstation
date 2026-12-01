@@ -107,9 +107,18 @@ export function ReaderEditForm({ mode = "create", id }: ReaderEditFormProps) {
           setLoading(true);
           try {
           const response = await adminReaderService.getReaderByTicketNumber(id);
-          const photo = response.data.result.photoKey
-              ? await adminReaderService.getReaderPhotoByKey(response.data.result.photoKey)
-              : "";
+          // Фото - не критично для редактирования: если его не удалось
+          // получить (например, ключ есть, а файла уже/ещё нет), форма всё
+          // равно должна заполниться остальными данными читателя, а не
+          // оставаться пустой.
+          let photo = "";
+          if (response.data.result.photoKey) {
+            try {
+              photo = await adminReaderService.getReaderPhotoByKey(response.data.result.photoKey);
+            } catch (photoError) {
+              console.error(photoError);
+            }
+          }
           setFormData(editReaderFormDataFromReaderData(response.data.result,photo));
         } catch (error) {
           toast.error(t('loadError'));
