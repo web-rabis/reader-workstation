@@ -152,9 +152,9 @@ export function ReaderCard({ registration, open, onClose,cropImage }: ReaderCard
                       marginLeft: "20px",
                   }}
                   >
-                      Сайт: {registration.typeCard.website}<br/>
-                      email: {registration.typeCard.email}<br/>
-                      instagram: {registration.typeCard.instagramUrl}
+                      Сайт: {registration.typeCard?.website}<br/>
+                      email: {registration.typeCard?.email}<br/>
+                      instagram: {registration.typeCard?.instagramUrl}
                   </div>
 
               </div>

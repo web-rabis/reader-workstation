@@ -3,37 +3,46 @@ import apiClient from "@/services/api-client.ts";
 import {DictionaryListResponse, TypeCard} from "@/types/dictionary.ts";
 
 
+// Сортировка по name (order=1&orderBy=name) - для всех справочников,
+// как в reader-registration/src/services/dictionary-service.ts (решение
+// пользователя, 2026-12-01); бэкенд уже поддерживает эти query-параметры
+// через rcmodel.PagingParseFromHttp (reader-client/model/paging.go).
+const sortedByName = "order=1&orderBy=name";
+
 export const adminDictionaryService = {
     getGenders: async (): Promise<ApiResponse<DictionaryListResponse<Dictionary>>> => {
-        return await apiClient.get("/v1/dictionary/sex");
+        return await apiClient.get(`/v1/dictionary/sex?${sortedByName}`);
     },
     getNationalities: async (): Promise<ApiResponse<DictionaryListResponse<Dictionary>>> => {
-        return await apiClient.get("/v1/dictionary/nationality");
+        return await apiClient.get(`/v1/dictionary/nationality?${sortedByName}`);
     },
 
     getEducations: async (): Promise<ApiResponse<DictionaryListResponse<Dictionary>>> => {
-        return await apiClient.get("/v1/dictionary/education");
+        return await apiClient.get(`/v1/dictionary/education?${sortedByName}`);
     },
 
     getSocialStatuses: async (): Promise<ApiResponse<DictionaryListResponse<Dictionary>>> => {
-        return await apiClient.get("/v1/dictionary/social-status");
+        return await apiClient.get(`/v1/dictionary/social-status?${sortedByName}`);
     },
 
     getSpecializations: async (): Promise<ApiResponse<DictionaryListResponse<Dictionary>>> => {
-        return await apiClient.get("/v1/dictionary/speciality");
+        return await apiClient.get(`/v1/dictionary/speciality?${sortedByName}`);
     },
 
     getInstitutes: async (): Promise<ApiResponse<DictionaryListResponse<Dictionary>>> => {
-        return await apiClient.get("/v1/dictionary/institution");
+        return await apiClient.get(`/v1/dictionary/institution?${sortedByName}`);
     },
 
     getFaculties: async (): Promise<ApiResponse<DictionaryListResponse<Dictionary>>> => {
-        return await apiClient.get("/v1/dictionary/faculty");
+        return await apiClient.get(`/v1/dictionary/faculty?${sortedByName}`);
     },
 
     getAcademicDegrees: async (): Promise<ApiResponse<DictionaryListResponse<Dictionary>>> => {
-        return await apiClient.get("/v1/dictionary/academic-degree");
+        return await apiClient.get(`/v1/dictionary/academic-degree?${sortedByName}`);
     },
+    // TypeCard - словарь без поля name (см. model/type_card.ts) - сортировка
+    // по имени к нему не применима, как и в reader-registration/
+    // dictionary-service.ts (там он вообще не запрашивается этим сервисом).
     getTypeCards: async (): Promise<ApiResponse<DictionaryListResponse<TypeCard>>> => {
         return await apiClient.get("/v1/dictionary/type-card");
     },

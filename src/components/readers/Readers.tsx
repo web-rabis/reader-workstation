@@ -53,17 +53,17 @@ export function Readers() {
         try {
             const response = await adminReaderService.approveReaderRegistration(id);
             toast.success(t('approveSuccess').replace('{id}', id.toString()));
-            // Обновляем локальный список регистраций
-            // fetchRegistrations();
-            // обновляем локально: меняем статус записи
+            // approveReaderRegistration отдаёт только статус/билет/штрихкод -
+            // этого недостаточно для карточки читателя (нужен, например,
+            // typeCard, который кнопка "билет" использует без проверки на
+            // undefined), поэтому подтягиваем читателя целиком по новому
+            // ticketNumber и подменяем им строку в списке (ключ в списке -
+            // старый id, пришедший в handleApprove).
+            const full = await adminReaderService.getReaderByTicketNumber(response.data.ticketNumber);
             setRegistrations(prev => ({
                 ...prev,
                 result: prev.result.map(r =>
-                    r.ticketNumber === id ? { ...r,
-                        status: response.data.status,
-                        expirationDate: response.data.expirationDate,
-                        ticketNumber: response.data.ticketNumber,
-                        barcode:response.data.barcode } : r
+                    r.ticketNumber === id ? full.data.result : r
                 ),
             }));
         } catch (error) {
