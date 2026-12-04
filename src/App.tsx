@@ -10,6 +10,7 @@ import AdminLayout from "@/layouts/AdminLayout.tsx";
 import {Control} from "@/components/control/Control.tsx";
 import {Readers} from "@/components/readers/Readers.tsx";
 import {Employees} from "@/components/dashboard/readers/Employees.tsx";
+import {Dashboard} from "@/components/dashboard/Dashboard.tsx";
 
 function App() {
   return (
@@ -18,7 +19,8 @@ function App() {
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/" element={<AdminLayout />}>
-              <Route index element={<Navigate to="readers" replace />} />
+              <Route index element={<Navigate to="dashboard" replace />} />
+              <Route path="dashboard" element={<Dashboard />} />
               <Route path="control" element={<Control />} />
               <Route path="readers" element={<Readers />} />
               <Route path="readers/:id/edit" element={<EditRegistrationPage />} />

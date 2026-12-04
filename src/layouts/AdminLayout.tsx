@@ -189,7 +189,7 @@ export default function AdminLayout() {
 
                         <nav className="sticky top-20 flex flex-col gap-2 rounded-2xl border border-zinc-200 bg-white p-2 dark:border-zinc-700 dark:bg-zinc-800">
                             {[
-                                { icon: <LayoutDashboard className="h-4 w-4" />, label: t("home") , url: "/readers"},
+                                { icon: <LayoutDashboard className="h-4 w-4" />, label: t("home") , url: "/dashboard"},
                                 { icon: <Users className="h-4 w-4" />, label: t("readers") , url: "/readers"},
                                 // { icon: <Users className="h-4 w-4" />, label: "Employees", url: "/employees" },
                                 { icon: <ArrowDownUp className="h-4 w-4" />, label: t("control"), url: "/control" },
