@@ -17,6 +17,12 @@ export const adminDictionaryService = {
         return await apiClient.get(`/v1/dictionary/nationality?${sortedByName}`);
     },
 
+    // Citizenship (гражданство/страна) - отдельный справочник от
+    // nationality (этнос), id=1 - Казахстан.
+    getCitizenships: async (): Promise<ApiResponse<DictionaryListResponse<Dictionary>>> => {
+        return await apiClient.get(`/v1/dictionary/citizenship?${sortedByName}`);
+    },
+
     getEducations: async (): Promise<ApiResponse<DictionaryListResponse<Dictionary>>> => {
         return await apiClient.get(`/v1/dictionary/education?${sortedByName}`);
     },

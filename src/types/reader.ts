@@ -1,5 +1,11 @@
 import {Dictionary, TypeCard} from "@/types/dictionary.ts";
 
+// KAZAKHSTAN_CITIZENSHIP_ID - id Казахстана в справочнике citizenship
+// (см. reader/migrations/000004_citizenship.up.sql - вставлен первым,
+// получает id=1). ИИН обязателен только для этого гражданства (решение
+// пользователя, 2026-12-07).
+export const KAZAKHSTAN_CITIZENSHIP_ID = 1;
+
 export interface Reader {
     photo:string;
 
@@ -41,6 +47,8 @@ export interface Reader {
     note?:string;
     photoKey?:string;
     isEmployee?:boolean;
+    citizenship?: Dictionary;
+    documentNumber?: string;
 }
 export interface ReaderUser {
     id:number;
@@ -79,6 +87,8 @@ export interface EditReaderFormData {
     barCode: string | null;
     typeCard: number;
     iin: string;
+    citizenship: number;
+    documentNumber: string;
     lastname: string;
     middlename: string;
     firstname: string;
@@ -116,6 +126,8 @@ export const initEditReaderFormData: EditReaderFormData = {
     typeCard: 0,
     barCode: null,
     iin: "",
+    citizenship: KAZAKHSTAN_CITIZENSHIP_ID,
+    documentNumber: "",
     lastname: "",
     middlename:"",
     firstname: "",
@@ -142,6 +154,8 @@ export const initEditReaderFormData: EditReaderFormData = {
 export const editReaderFormDataFromReaderData = (data:Reader,photo):EditReaderFormData=>(
     {
         iin:data.iin ?? "",
+        citizenship: data.citizenship?.id ?? KAZAKHSTAN_CITIZENSHIP_ID,
+        documentNumber: data.documentNumber ?? "",
         barCode:data.barcode ?? "",
         typeCard:data.typeCard?.id ?? 0,
         nationality: data.nationality?.id ?? 0,

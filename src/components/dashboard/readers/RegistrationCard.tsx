@@ -74,8 +74,13 @@ export function RegistrationCard({
         {registration.barcode && (
           <p className="text-sm text-muted-foreground">{t('barCode')}: {registration.barcode}</p>
         )}
-        {registration.iin && (
+        {registration.iin ? (
           <p className="text-sm text-muted-foreground">{t('iin')}: {registration.iin}</p>
+        ) : registration.documentNumber && (
+          // ИИН необязателен для читателей не из Казахстана (см.
+          // KAZAKHSTAN_CITIZENSHIP_ID) - вместо него в списке показываем
+          // номер паспорта/уд. личности, если он есть.
+          <p className="text-sm text-muted-foreground">{t('documentNumber')}: {registration.documentNumber}</p>
         )}
         {registration.phone && (
            <p className="text-sm text-muted-foreground">{t('phoneNumber')}: {registration.phone}</p>

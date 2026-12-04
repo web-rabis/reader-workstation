@@ -21,7 +21,7 @@ import {Dictionary, dictionaryWithLabel } from "@/types/admin-api.ts";
 import { adminDictionaryService } from "@/services/admin-dictionary-service.ts";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "@/contexts/LanguageContext.tsx";
-import {EditReaderFormData, initEditReaderFormData, editReaderFormDataFromReaderData} from "@/types/reader.ts";
+import {EditReaderFormData, initEditReaderFormData, editReaderFormDataFromReaderData, KAZAKHSTAN_CITIZENSHIP_ID} from "@/types/reader.ts";
 import {adminReaderService} from "@/services/admin-service.ts";
 import {Crop} from "lucide-react";
 import {ReaderCropPhoto} from "@/components/dashboard/readers/ReaderCropPhoto.tsx";
@@ -42,6 +42,7 @@ export function ReaderEditForm({ mode = "create", id }: ReaderEditFormProps) {
   const [loading, setLoading] = useState(false);
   const [dictionaries, setDictionaries] = useState<{
     nationalities: Dictionary[];
+    citizenships: Dictionary[];
     genders: Dictionary[];
     educations: Dictionary[];
     socialStatuses: Dictionary[];
@@ -52,6 +53,7 @@ export function ReaderEditForm({ mode = "create", id }: ReaderEditFormProps) {
     typeCards: TypeCard[];
   }>({
     nationalities: [],
+    citizenships: [],
     genders: [],
     educations: [],
     socialStatuses: [],
@@ -67,6 +69,7 @@ export function ReaderEditForm({ mode = "create", id }: ReaderEditFormProps) {
       try {
         const [
           nationalitiesRes,
+          citizenshipsRes,
           gendersRes,
           educationsRes,
           socialStatusesRes,
@@ -77,6 +80,7 @@ export function ReaderEditForm({ mode = "create", id }: ReaderEditFormProps) {
           typeCards,
         ] = await Promise.all([
             adminDictionaryService.getNationalities(),
+            adminDictionaryService.getCitizenships(),
             adminDictionaryService.getGenders(),
             adminDictionaryService.getEducations(),
             adminDictionaryService.getSocialStatuses(),
@@ -89,6 +93,7 @@ export function ReaderEditForm({ mode = "create", id }: ReaderEditFormProps) {
 
         setDictionaries({
           nationalities: nationalitiesRes.data.result,
+          citizenships: citizenshipsRes.data.result,
           genders: gendersRes.data.result,
           educations: educationsRes.data.result,
           socialStatuses: socialStatusesRes.data.result,
@@ -232,13 +237,39 @@ export function ReaderEditForm({ mode = "create", id }: ReaderEditFormProps) {
 
 
             <div className="space-y-2">
+              <Label htmlFor="citizenship">{t('citizenship')}</Label>
+              <SearchableSelect
+                  id="citizenship"
+                  items={dictionaries.citizenships}
+                  value={formData.citizenship}
+                  onValueChange={(value) => setFormData({ ...formData, citizenship: value })}
+                  placeholder={t('citizenship')}
+                  searchPlaceholder={t('citizenship')}
+                  emptyText={t('noResults')}
+              />
+            </div>
+
+            <div className="space-y-2">
               <Label htmlFor="iin">{t('iin')}</Label>
               <Input
                 id="iin"
                 value={formData.iin}
                 onChange={(e) => setFormData({ ...formData, iin: e.target.value })}
-                required
+                // ИИН обязателен только для граждан Казахстана (решение
+                // пользователя, 2026-12-07) - для остальных используется
+                // documentNumber (номер паспорта/уд. личности) ниже.
+                required={formData.citizenship === KAZAKHSTAN_CITIZENSHIP_ID}
                 maxLength={12}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="documentNumber">{t('documentNumber')}</Label>
+              <Input
+                id="documentNumber"
+                value={formData.documentNumber}
+                onChange={(e) => setFormData({ ...formData, documentNumber: e.target.value })}
+                required={formData.citizenship !== KAZAKHSTAN_CITIZENSHIP_ID}
               />
             </div>
 
