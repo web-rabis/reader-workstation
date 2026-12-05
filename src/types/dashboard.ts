@@ -1,7 +1,9 @@
-// Статистика для главного dashboard'а (решение пользователя, 2026-12-08).
-// Три скользящих периода, оканчивающихся "сейчас" (см. комментарий у
-// reader/internal/model/reader/statistics.go): yesterday = последние 24ч,
-// week = последние 7д, month = последние 30д - не календарные периоды.
+// Статистика для главного dashboard'а (решение пользователя, 2026-12-08,
+// уточнено 2026-12-15 несколько раз - см. комментарий у
+// reader/internal/model/reader/statistics.go). today - текущие
+// календарные сутки (по времени Казахстана), yesterday/week/month - ПОЛНЫЕ
+// завершённые календарные периоды, заканчивающиеся в начале сегодняшних
+// суток (не включают сегодня).
 
 export interface GenderCount {
     id: number;
@@ -10,6 +12,10 @@ export interface GenderCount {
 }
 export interface AgeCount {
     bucket: string;
+    count: number;
+}
+export interface HourCount {
+    hour: number;
     count: number;
 }
 export interface ReaderPeriodStats {
@@ -23,6 +29,11 @@ export interface VisitPeriodStats {
     total: number;
     byGender: GenderCount[];
     byAge: AgeCount[];
+    // avgDurationMinutes/byHour - только у yesterday/week/month, у today
+    // всегда 0/[] (решение пользователя, 2026-12-15: "для сегодня не
+    // надо").
+    avgDurationMinutes: number;
+    byHour: HourCount[];
 }
 export interface DailyCount {
     date: string;

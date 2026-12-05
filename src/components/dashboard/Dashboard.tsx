@@ -18,19 +18,19 @@ import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card.tsx
 import {Tabs, TabsList, TabsTrigger} from "@/components/ui/tabs.tsx";
 import {useTranslation} from "@/contexts/LanguageContext.tsx";
 import {dashboardService} from "@/services/dashboard-service.ts";
-import {DailyCount, DashboardStatistics, GenderCount, Period, ReaderPeriodStats, VisitPeriodStats} from "@/types/dashboard.ts";
+import {DailyCount, DashboardStatistics, GenderCount, HourCount, Period, ReaderPeriodStats, VisitPeriodStats} from "@/types/dashboard.ts";
 
 const GENDER_COLORS = ["#2563eb", "#db2777", "#94a3b8"];
 const AGE_COLOR = "#2563eb";
 
-function StatCard({title, value}: { title: string; value: number }) {
+function StatCard({title, value, suffix}: { title: string; value: number; suffix?: string }) {
     return (
         <Card>
             <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
             </CardHeader>
             <CardContent>
-                <div className="text-2xl font-bold">{value}</div>
+                <div className="text-2xl font-bold">{value}{suffix ? ` ${suffix}` : ""}</div>
             </CardContent>
         </Card>
     );
@@ -57,6 +57,20 @@ function AgeChart({data}: { data: { bucket: string; count: number }[] }) {
             <BarChart data={data}>
                 <CartesianGrid strokeDasharray="3 3"/>
                 <XAxis dataKey="bucket"/>
+                <YAxis allowDecimals={false}/>
+                <Tooltip/>
+                <Bar dataKey="count" fill={AGE_COLOR}/>
+            </BarChart>
+        </ResponsiveContainer>
+    );
+}
+
+function HourChart({data}: { data: HourCount[] }) {
+    return (
+        <ResponsiveContainer width="100%" height={220}>
+            <BarChart data={data}>
+                <CartesianGrid strokeDasharray="3 3"/>
+                <XAxis dataKey="hour"/>
                 <YAxis allowDecimals={false}/>
                 <Tooltip/>
                 <Bar dataKey="count" fill={AGE_COLOR}/>
@@ -109,11 +123,19 @@ function ReaderPeriodSection({stats, t}: { stats: ReaderPeriodStats; t: (key: st
     );
 }
 
-function VisitPeriodSection({stats, t}: { stats: VisitPeriodStats; t: (key: string) => string }) {
+function VisitPeriodSection({stats, period, t}: { stats: VisitPeriodStats; period: Period; t: (key: string) => string }) {
+    // avgDurationMinutes/byHour - только для yesterday/week/month (решение
+    // пользователя, 2026-12-15: "для сегодня не надо"), у today backend
+    // всегда отдаёт 0/[] - скрываем эти карточки на вкладке "Сегодня"
+    // вместо показа пустого/нулевого графика.
+    const showFrozenOnly = period !== "today";
     return (
         <div className="space-y-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <StatCard title={t("totalVisits")} value={stats.total}/>
+                {showFrozenOnly && (
+                    <StatCard title={t("avgDuration")} value={Math.round(stats.avgDurationMinutes)} suffix={t("minutesShort")}/>
+                )}
             </div>
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                 <Card>
@@ -133,6 +155,16 @@ function VisitPeriodSection({stats, t}: { stats: VisitPeriodStats; t: (key: stri
                     </CardContent>
                 </Card>
             </div>
+            {showFrozenOnly && (
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="text-base">{t("peakHoursChart")}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <HourChart data={stats.byHour}/>
+                    </CardContent>
+                </Card>
+            )}
         </div>
     );
 }
@@ -189,7 +221,7 @@ export function Dashboard() {
 
             <div>
                 <h2 className="mb-3 text-lg font-semibold">{t("visitsSection")}</h2>
-                <VisitPeriodSection stats={visitStats} t={t}/>
+                <VisitPeriodSection stats={visitStats} period={period} t={t}/>
                 <Card className="mt-3">
                     <CardHeader>
                         <CardTitle className="text-base">{t("dailyTrend")}</CardTitle>

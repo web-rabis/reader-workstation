@@ -139,6 +139,9 @@ export const translations = {
     overdueReaders: "Просрочено билетов",
     expiringSoonReaders: "Истекает в ближайшие 30 дней",
     dailyTrend: "Динамика за 30 дней",
+    avgDuration: "Среднее время в библиотеке",
+    minutesShort: "мин",
+    peakHoursChart: "Посещаемость по часам (пик)",
   },
   kk: {
     registry: "Тіркеу бөлімі",
@@ -278,6 +281,9 @@ export const translations = {
     overdueReaders: "Мерзімі өткен билеттер",
     expiringSoonReaders: "Келесі 30 күнде мерзімі аяқталады",
     dailyTrend: "30 күндік динамика",
+    avgDuration: "Кітапханада болу уақыты (орташа)",
+    minutesShort: "мин",
+    peakHoursChart: "Сағат бойынша келушілер (шыңы)",
   },
   en: {
     home: "Main",
@@ -416,5 +422,8 @@ export const translations = {
     overdueReaders: "Overdue cards",
     expiringSoonReaders: "Expiring in the next 30 days",
     dailyTrend: "30-day trend",
+    avgDuration: "Average time in library",
+    minutesShort: "min",
+    peakHoursChart: "Visits by hour (peak)",
   }
 };
