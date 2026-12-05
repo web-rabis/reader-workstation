@@ -18,12 +18,32 @@ export interface HourCount {
     hour: number;
     count: number;
 }
+export interface AuditActionCounts {
+    created: number;
+    approved: number;
+    renewed: number;
+    updated: number;
+    rejected: number;
+    deleted: number;
+}
+export interface LibrarianAuditCounts extends AuditActionCounts {
+    userId: number;
+    name: string;
+}
 export interface ReaderPeriodStats {
     total: number;
     online: number;
     byLibrarian: number;
     byGender: GenderCount[];
     byAge: AgeCount[];
+    audit: AuditActionCounts;
+    auditByUser: LibrarianAuditCounts[];
+}
+export interface LibrarianVisitCounts {
+    userId: number;
+    name: string;
+    checkedIn: number;
+    checkedOut: number;
 }
 export interface VisitPeriodStats {
     total: number;
@@ -34,6 +54,7 @@ export interface VisitPeriodStats {
     // надо").
     avgDurationMinutes: number;
     byHour: HourCount[];
+    byUser: LibrarianVisitCounts[];
 }
 export interface DailyCount {
     date: string;
