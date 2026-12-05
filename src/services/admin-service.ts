@@ -2,7 +2,9 @@ import {
     ReaderApproveResponse,
     ReaderByIdResponse,
     ReaderListRequest,
-    ReaderListResponse, ReaderSearchParams,
+    ReaderListResponse,
+    ReaderRejectResponse,
+    ReaderSearchParams,
 } from "@/types/admin-api.ts";
 import {ApiResponse, Paging} from "@/types/api.ts";
 import apiClient from "@/services/api-client.ts";
@@ -29,7 +31,7 @@ export const adminReaderService = {
         return await apiClient.put(`/v1/reader/${id}/approve`);
     },
 
-    rejectReaderRegistration: async (id: number): Promise<ApiResponse<string>> => {
+    rejectReaderRegistration: async (id: number): Promise<ApiResponse<ReaderRejectResponse>> => {
         return await apiClient.put(`/v1/reader/${id}/reject`);
     },
 

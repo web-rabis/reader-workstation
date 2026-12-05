@@ -36,3 +36,6 @@ export interface ReaderApproveResponse {
     status: "pending" | "active" | "rejected"| "";
     expirationDate: string;
 }
+export interface ReaderRejectResponse {
+    status: "pending" | "active" | "rejected" | "";
+}

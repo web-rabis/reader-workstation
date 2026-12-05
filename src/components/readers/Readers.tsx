@@ -67,9 +67,19 @@ export function Readers() {
                 ),
             }));
         } catch (error) {
-            toast.error(t('processingError'));
+            // Защита от двойного одобрения (решение пользователя,
+            // 2026-12-15): кто-то другой уже одобрил/отклонил/удалил эту
+            // заявку между тем, как список открылся, и нажатием "Одобрить" -
+            // сервер отвечает 409 (см. approve.go в reader-workstation-api).
+            // Перезагружаем список, чтобы убрать устаревшую карточку.
+            if (error.response?.status === 409) {
+                toast.error(t('alreadyProcessedError'));
+                void fetchRegistrations();
+            } else {
+                toast.error(t('processingError'));
+            }
         }
-    }, [t]);
+    }, [t, fetchRegistrations]);
 
     const handleReject = useCallback(async (id: number) => {
         try {
@@ -84,9 +94,19 @@ export function Readers() {
                 ),
             }));
         } catch (error) {
-            toast.error(t('processingError'));
+            // Защита от двойного решения по заявке (решение пользователя,
+            // 2026-12-15): кто-то другой уже обработал её иначе (например,
+            // уже одобрил) - сервер отвечает 409 (см. reject.go в
+            // reader-workstation-api). Перезагружаем список, чтобы убрать
+            // устаревшую карточку.
+            if (error.response?.status === 409) {
+                toast.error(t('alreadyProcessedError'));
+                void fetchRegistrations();
+            } else {
+                toast.error(t('processingError'));
+            }
         }
-    }, [t]);
+    }, [t, fetchRegistrations]);
 
     const handleEdit = useCallback((id: number) => {
         navigate(`/readers/${id}/edit`);

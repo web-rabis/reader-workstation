@@ -1,5 +1,6 @@
 
 import {Routes, Route, Navigate} from "react-router-dom";
+import {Toaster} from "sonner";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import { EditRegistrationPage } from "./pages/EditRegistrationPage";
@@ -16,6 +17,7 @@ function App() {
   return (
     <LanguageProvider>
       <AuthProvider>
+        <Toaster richColors closeButton />
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/" element={<AdminLayout />}>

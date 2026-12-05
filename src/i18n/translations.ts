@@ -102,6 +102,7 @@ export const translations = {
     submissionSuccess: "Регистрация успешно завершена, подойдите к библиотекарю за читательским билетом",
     renewalReaderRegistration: "Вы уже зарегистрированы, подойдите к библиотекарю для продления читательского билета",
     processingError: "Ошибка при обработке заявки",
+    alreadyProcessedError: "Заявка уже обработана другим сотрудником",
     loading: "Загрузка",
     deleteQuestion: "Вы действительно хотите удалить читателя?",
 
@@ -256,6 +257,7 @@ export const translations = {
     submissionSuccess: "Тіркеу сәтті аяқталды, кітапхана картасын алу үшін кітапханашыға хабарласыңыз.",
     renewalReaderRegistration: "Сіз тіркелгенсіз, кітапхана картасын жаңарту үшін кітапханашыға хабарласыңыз.",
     processingError: "Өтінімді өңдеу кезінде қате",
+    alreadyProcessedError: "Өтінімді басқа қызметкер өңдеп қойған",
     loading: "Жүктеу",
     deleteQuestion: "Оқырманды өшіргіңіз келетініне сенімдісіз бе?",
 
@@ -410,6 +412,7 @@ export const translations = {
     submissionSuccess: "Registration completed successfully, please contact the librarian for a library card.",
     renewalReaderRegistration: "You are already registered, please contact the librarian for a renewal of the reader's card.",
     processingError: "Error processing registration",
+    alreadyProcessedError: "This request was already processed by another staff member",
     loading:"Loading",
     deleteQuestion: "Are you sure you want to remove the reader?",
 
