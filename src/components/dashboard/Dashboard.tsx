@@ -205,7 +205,7 @@ function ReaderPeriodSection({stats, t}: { stats: ReaderPeriodStats; t: (key: st
                     <StatCard title={t("auditRejected")} value={stats.audit.rejected}/>
                     <StatCard title={t("auditDeleted")} value={stats.audit.deleted}/>
                 </div>
-                {stats.auditByUser.length > 0 && (
+                {stats.auditByUser?.length > 0 && (
                     <Card className="mt-3">
                         <CardHeader>
                             <CardTitle className="text-base">{t("topLibrarians")}</CardTitle>
@@ -262,7 +262,7 @@ function VisitPeriodSection({stats, period, t}: { stats: VisitPeriodStats; perio
                     </CardContent>
                 </Card>
             )}
-            {stats.byUser.length > 0 && (
+            {stats.byUser?.length > 0 && (
                 <Card>
                     <CardHeader>
                         <CardTitle className="text-base">{t("topLibrarians")}</CardTitle>
